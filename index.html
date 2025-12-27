@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hub Russia | Каталог Нейросетей</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 20%),
+                              radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 20%);
+        }
+
+        /* Header & Search */
+        header {
+            padding: 50px 20px 30px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #818cf8, #c084fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border-radius: 12px;
+            border: var(--glass-border);
+            background: var(--card-bg);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+            padding: 0 20px;
+        }
+
+        .filter-btn {
+            background: rgba(30, 41, 59, 0.5);
+            border: var(--glass-border);
+            color: var(--text-secondary);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Grid Layout */
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+            flex: 1; /* Pushes footer down */
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: var(--glass-border);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            backdrop-filter: blur(5px);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #334155, #1e293b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            color: var(--accent);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .card-category {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #1e293b;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            border: 1px solid transparent;
+        }
+
+        .card-btn:hover {
+            background: var(--accent);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Tags */
+        .tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 6px;
+            color: #cbd5e1;
+        }
+
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: var(--glass-border);
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(5px);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .author-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 5px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .author-link:hover {
+            color: #c084fc;
+            text-shadow: 0 0 12px rgba(192, 132, 252, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Empty State */
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            display: none;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AI Hub Russia</h1>
+        <p class="subtitle">Лучшие нейросети, доступные в РФ. Всё для работы, учебы и творчества.</p>
+        
+        <div class="search-container">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" class="search-input" id="searchInput" placeholder="Найти нейросеть (например: GPT, картинки, код)...">
+        </div>
+
+        <div class="filters" id="filterContainer">
+            <button class="filter-btn active" data-filter="all">Все</button>
+            <button class="filter-btn" data-filter="text">Текст & Чат</button>
+            <button class="filter-btn" data-filter="image">Изображения</button>
+            <button class="filter-btn" data-filter="code">Код & IT</button>
+            <button class="filter-btn" data-filter="audio">Аудио & Голос</button>
+            <button class="filter-btn" data-filter="presentation">Презентации</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="grid" id="aiGrid">
+            </div>
+        <div class="no-results" id="noResults">
+            Ничего не найдено 😔 Попробуйте другой запрос.
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            Автор: 
+            <a href="https://t.me/eucerinn" target="_blank" class="author-link">
+                <i class="fa-brands fa-telegram"></i> eucerinn
+            </a>
+        </p>
+    </footer>
+
+    <script>
+        // База данных нейросетей
+        const tools = [
+            {
+                name: "YandexGPT (Алиса)",
+                category: "text",
+                desc: "Мощная языковая модель от Яндекса. Умеет писать тексты, придумывать идеи и отвечать на вопросы.",
+                icon: "fa-solid fa-y",
+                tags: ["Бесплатно", "Русский язык"],
+                link: "https://ya.ru"
+            },
+            {
+                name: "Kandinsky 3.0",
+                category: "image",
+                desc: "Генерация изображений высокого качества от Сбера. Понимает запросы на русском языке.",
+                icon: "fa-solid fa-paintbrush",
+                tags: ["Art", "Sber", "Бесплатно"],
+                link: "https://www.sberbank.com/promo/kandinsky/"
+            },
+            {
+                name: "GigaChat",
+                category: "text",
+                desc: "Мультимодальная нейросеть от Сбера. Пишет код, тексты и рисует картинки в одном окне.",
+                icon: "fa-solid fa-comments",
+                tags: ["Чат-бот", "Код", "Русский язык"],
+                link: "https://giga.chat/"
+            },
+            {
+                name: "Shedevrum",
+                category: "image",
+                desc: "Приложение от Яндекса для генерации картинок и коротких видео. Работает как соцсеть.",
+                icon: "fa-solid fa-image",
+                tags: ["Mobile", "Видео", "Yandex"],
+                link: "https://shedevrum.ai/"
+            },
+            {
+                name: "Phind",
+                category: "code",
+                desc: "Поисковик для разработчиков. Ищет ответы с примерами кода. Работает в РФ без VPN.",
+                icon: "fa-solid fa-code",
+                tags: ["IT", "Dev", "Поиск"],
+                link: "https://www.phind.com/"
+            },
+            {
+                name: "DeepL",
+                category: "text",
+                desc: "Лучший в мире ИИ-переводчик. Понимает контекст и сленг значительно лучше аналогов.",
+                icon: "fa-solid fa-language",
+                tags: ["Перевод", "Текст"],
+                link: "https://www.deepl.com/"
+            },
+            {
+                name: "Hugging Face",
+                category: "code",
+                desc: "Огромная библиотека открытых моделей. Можно запускать демо-версии разных нейросетей.",
+                icon: "fa-regular fa-face-smile",
+                tags: ["Open Source", "Dev"],
+                link: "https://huggingface.co/"
+            },
+            {
+                name: "Gamma",
+                category: "presentation",
+                desc: "Создание красивых презентаций и веб-страниц по текстовому запросу за секунды.",
+                icon: "fa-solid fa-file-powerpoint",
+                tags: ["Бизнес", "Дизайн"],
+                link: "https://gamma.app/"
+            },
+            {
+                name: "ElevenLabs",
+                category: "audio",
+                desc: "Генерация реалистичного голоса и клонирование голоса. (Требует проверки доступа, но часто работает).",
+                icon: "fa-solid fa-microphone-lines",
+                tags: ["Озвучка", "Голос"],
+                link: "https://elevenlabs.io/"
+            },
+            {
+                name: "Gerwin AI",
+                category: "text",
+                desc: "Российский сервис для копирайтинга. Множество шаблонов для постов, статей и рекламы.",
+                icon: "fa-solid fa-pen-nib",
+                tags: ["Маркетинг", "Платный"],
+                link: "https://gerwin.io/"
+            },
+            {
+                name: "Dream by WOMBO",
+                category: "image",
+                desc: "Простой и красивый генератор артов. Отлично работает на мобильных устройствах.",
+                icon: "fa-solid fa-cloud-moon",
+                tags: ["Арт", "Мобильное"],
+                link: "https://dream.ai/"
+            },
+            {
+                name: "Zvukogram",
+                category: "audio",
+                desc: "Озвучка текста на русском языке. Множество голосов и настроек интонации.",
+                icon: "fa-solid fa-music",
+                tags: ["Озвучка", "Русский язык"],
+                link: "https://zvukogram.com/"
+            }
+        ];
+
+        const grid = document.getElementById('aiGrid');
+        const searchInput = document.getElementById('searchInput');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const noResults = document.getElementById('noResults');
+
+        function renderTools(toolsArray) {
+            grid.innerHTML = '';
+            
+            if (toolsArray.length === 0) {
+                noResults.style.display = 'block';
+                return;
+            } else {
+                noResults.style.display = 'none';
+            }
+
+            toolsArray.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const tagsHtml = tool.tags.map(tag => `<span class="tag">${tag}</span>`).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="card-header">
+                            <div class="card-icon">
+                                <i class="${tool.icon}"></i>
+                            </div>
+                            <div>
+                                <div class="card-category">${getCategoryName(tool.category)}</div>
+                                <div class="card-title">${tool.name}</div>
+                            </div>
+                        </div>
+                        <div class="tags">${tagsHtml}</div>
+                        <p class="card-desc">${tool.desc}</p>
+                    </div>
+                    <a href="${tool.link}" target="_blank" class="card-btn">Перейти <i class="fa-solid fa-arrow-up-right-from-square" style="margin-left: 5px;"></i></a>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function getCategoryName(cat) {
+            const names = {
+                'text': 'Текст & Чат',
+                'image': 'Изображения',
+                'code': 'Код & IT',
+                'audio': 'Аудио',
+                'presentation': 'Презентации'
+            };
+            return names[cat] || cat;
+        }
+
+        renderTools(tools);
+
+        searchInput.addEventListener('keyup', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = tools.filter(tool => 
+                tool.name.toLowerCase().includes(term) || 
+                tool.desc.toLowerCase().includes(term) ||
+                tool.tags.some(tag => tag.toLowerCase().includes(term))
+            );
+            renderTools(filtered);
+            filterBtns.forEach(btn => btn.classList.remove('active'));
+            document.querySelector('[data-filter="all"]').classList.add('active');
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const category = btn.getAttribute('data-filter');
+                if (category === 'all') {
+                    renderTools(tools);
+                } else {
+                    const filtered = tools.filter(tool => tool.category === category);
+                    renderTools(filtered);
+                }
+                searchInput.value = '';
+            });
+        });
+
+    </script>
+</body>
+</html>
